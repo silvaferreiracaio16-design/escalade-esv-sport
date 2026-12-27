@@ -8,4 +8,4 @@ Para ver, abra o arquivo `index.html` no navegador. Não precisa instalar nada.
 - `img/`: fotos do carro
 - `archivo.woff2`: fonte Archivo (licença SIL Open Font License)
 
-As fotos são da GPS Motors. Peça autorização antes de publicar a página.
+As fotos são da GPS Motors e aparecem aqui só para demonstração.

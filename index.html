@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Escalade ESV Sport</title>
-<meta name="claude:search" content="Apresentação de venda de um Cadillac Escalade ESV Sport 2025 preto. Mostra fotos grandes do carro em estúdio, medidas, interior, galeria de detalhes, equipamentos, ficha técnica e contato por WhatsApp. Visual de catálogo de luxo em preto e cinza de estúdio. Também é uma landing page de carro ou ficha digital de veículo.">
+<meta name="claude:search" content="Apresentação de venda de um Cadillac Escalade ESV Sport 2025 preto. Mostra um giro interativo do carro, em que a pessoa arrasta o dedo para ver cada lado, fotos grandes em estúdio, medidas, interior, galeria de detalhes, equipamentos, ficha técnica e contato por WhatsApp. Visual de catálogo de luxo em preto e cinza de estúdio. Também é uma landing page de carro ou ficha digital de veículo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -53,6 +53,23 @@ h1 b{display:block;font-weight:300;font-size:.5em;letter-spacing:-.01em;margin-t
  <div class="buy"><p class="price">R$ 1.650.000</p><p class="meta">2024/2025, com 4.350 km</p>
  <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5511943879476?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Cadillac%20Escalade%20ESV%20Sport%202024%2F2025.">Conversar no WhatsApp</a></div>
 </div></section>
+
+<style>
+.spin{background:var(--stone);color:var(--ink);padding-top:clamp(56px,8vw,96px)}
+.spin .lead{color:#4b4a49}
+.stage{position:relative;max-width:1340px;margin:22px auto 0;aspect-ratio:1200/680;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;mask-image:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000);-webkit-mask-image:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000)}
+.stage.on{cursor:grabbing}
+.stage:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.stage img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;pointer-events:none;will-change:transform,opacity}
+.stage img:first-child{opacity:1}
+.dial{display:flex;align-items:center;gap:16px;max-width:460px;margin-inline:auto;padding:18px 20px clamp(40px,6vw,70px);font-weight:600}
+.dial i{position:relative;flex:1;height:2px;background:#b3b1ae}
+.dial i b{position:absolute;top:-6px;left:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red)}
+.dial span{font-weight:400;color:#4b4a49}
+</style>
+<section class="spin"><div class="wrap"><h2>Dê a volta no carro</h2><p class="lead">Arraste a foto para o lado e veja o Escalade por todos os ângulos.</p></div>
+<div class="stage" id="stage" tabindex="0" role="slider" aria-label="Girar o carro" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-valuetext="Frente"><img src="img/giro/1.jpg" alt="" draggable="false"><img src="img/giro/2.jpg" alt="" draggable="false"><img src="img/giro/3.jpg" alt="" draggable="false"><img src="img/giro/4.jpg" alt="" draggable="false"><img src="img/giro/5.jpg" alt="" draggable="false"><img src="img/giro/6.jpg" alt="" draggable="false"><img src="img/giro/7.jpg" alt="" draggable="false"></div>
+<div class="dial"><i><b id="dot"></b></i><span id="side">Frente</span></div></section>
 
 <style>
 .size{background:var(--stone);color:var(--ink);padding-top:clamp(56px,8vw,110px)}
@@ -168,5 +185,25 @@ h1 b{display:block;font-weight:300;font-size:.5em;letter-spacing:-.01em;margin-t
 const t=document.getElementById('track'),go=d=>t.scrollBy({left:d*(t.firstElementChild.offsetWidth+14),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
 t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}})}
+</script>
+<script>
+{const st=document.getElementById('stage'),im=[...st.children],dot=document.getElementById('dot'),side=document.getElementById('side');
+// As fotos de img/giro ficam em ordem, com passos iguais. Com mais fotos, acrescente o nome aqui e a imagem no HTML.
+const nome=['Frente','Frente esquerda','Lado esquerdo','Traseira esquerda','Traseira','Traseira direita','Frente direita'];
+const n=nome.length,ang=nome.map((_,i)=>i*360/n),mod=a=>((a%360)+360)%360,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let a=0,raf=0,down=false,x0=0,a0=0,lx=0,lt=0,v=0,used=false;
+const near=x=>{x=mod(x);let b=0,m=999;ang.forEach((g,i)=>{const d=Math.abs(mod(x-g+180)-180);if(d<m){m=d;b=i}});return b};
+const draw=()=>{const x=mod(a);let i=n-1;while(ang[i]>x)i--;const j=(i+1)%n,gap=mod(ang[j]-ang[i])||360,t=(x-ang[i])/gap;
+ let w=Math.min(1,Math.max(0,(t-.32)/.36));w=w*w*(3-2*w);
+ im.forEach((e,k)=>{if(k===i){e.style.opacity=1;e.style.zIndex=1;e.style.transform=`translateX(${-t*3}%)`}else if(k===j){e.style.opacity=w;e.style.zIndex=2;e.style.transform=`translateX(${(1-t)*3}%)`}else{e.style.opacity=0;e.style.zIndex=0}});
+ const k=near(a);dot.style.left=x/3.6+'%';if(side.textContent!==nome[k])side.textContent=nome[k];st.setAttribute('aria-valuenow',Math.round(x));st.setAttribute('aria-valuetext',nome[k])};
+const to=(g,ms,fim)=>{cancelAnimationFrame(raf);const s=a,t0=performance.now();if(calm)ms=1;const f=t=>{const p=Math.min(1,(t-t0)/ms),q=1-(1-p)**3;a=s+(g-s)*q;draw();if(p<1)raf=requestAnimationFrame(f);else if(fim)fim()};raf=requestAnimationFrame(f)};
+const snap=x=>{const g=ang[near(x)];return x+(mod(g-x+180)-180)};
+st.addEventListener('pointerdown',e=>{if(e.button)return;down=used=true;cancelAnimationFrame(raf);x0=lx=e.clientX;lt=e.timeStamp;a0=a;v=0;st.classList.add('on');st.setPointerCapture(e.pointerId)});
+st.addEventListener('pointermove',e=>{if(!down)return;const k=250/st.clientWidth;a=a0-(e.clientX-x0)*k;const dt=e.timeStamp-lt;if(dt>0)v=.6*v+.4*(-(e.clientX-lx)*k/dt);lx=e.clientX;lt=e.timeStamp;draw()});
+const up=e=>{if(!down)return;down=false;st.classList.remove('on');if(e.timeStamp-lt>90)v=0;const passo=360/n,d=a-a0;to(snap(a+(Math.abs(d)>passo*.2?Math.sign(d)*passo*.3:0)+Math.max(-100,Math.min(100,v*180))),520)};
+st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+st.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();used=true;const i=near(a),j=(i+d+n)%n;to(a+(mod(ang[j]-a+180)-180),380)});
+const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;io.disconnect();if(!calm&&!used)to(ang[1],1300)},{threshold:.7});io.observe(st);draw()}
 </script>
 </body></html>
